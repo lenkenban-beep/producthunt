@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6 套实测高性价比 AI 短剧工具组合栈 | 猎模榜 AI-HUNT</title>
+<meta name="description" content="覆盖1人Solo、3人日更、古风漫剧、欧美出海、B端买量与自动化极客6套完整工具配置与月账单。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--peach:#fff7f5;--surf:#f8fafc;--coral:#da552f;--coral-dk:#b93f1d;
+  --ink:#1f2937;--muted:#64748b;--line:#e5e7eb;--ok:#059669;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans SC',system-ui,sans-serif;line-height:1.75;font-size:14.4px;}
+
+.ph-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.ph-nav-in{max-width:1280px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ph-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:1.14rem;}
+.ph-p{width:32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;}
+.ph-search{flex:1;max-width:340px;min-width:170px;background:#f1f5f9;border:1px solid transparent;border-radius:999px;padding:7px 15px;font-size:13.3px;}
+.ph-search:focus{background:#fff;border-color:var(--coral);outline:none;}
+.ph-links{display:flex;gap:6px;flex-wrap:wrap;}
+.ph-links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:13.3px;padding:6px 13px;border-radius:8px;}
+.ph-links a.active,.ph-links a:hover{color:var(--coral);background:var(--peach);}
+
+/* Launch Hero Strip */
+.launch-hero{background:linear-gradient(180deg,var(--peach),#fff);border-bottom:1px solid var(--line);padding:26px 20px;}
+.lh-in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;}
+.lh-pill{display:inline-block;background:#fee2e2;color:var(--coral-dk);font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px;margin-bottom:10px;}
+.launch-hero h1{font-size:clamp(1.7rem,3vw,2.38rem);font-weight:900;line-height:1.25;margin-bottom:10px;}
+.launch-hero p{color:var(--muted);font-size:14.8px;margin-bottom:14px;}
+.lh-in img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;}
+
+/* 2-COLUMN PRODUCT HUNT FEED + STICKY RIGHT SIDEBAR */
+.ph-shell{max-width:1280px;margin:0 auto;padding:26px 20px 64px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start;}
+.feed-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.feed-head h2{font-size:1.25rem;font-weight:900;}
+.cat-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.c-tab{background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.4px;font-weight:700;color:var(--muted);cursor:pointer;}
+.c-tab.active,.c-tab:hover{background:var(--coral);color:#fff;border-color:var(--coral);}
+
+/* Ranked Upvote Product Rows */
+.hunt-list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin-bottom:24px;}
+.hunt-row{display:grid;grid-template-columns:46px minmax(0,1fr) 74px;gap:14px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);transition:background .14s;}
+.hunt-row:last-child{border-bottom:none;}
+.hunt-row:hover{background:var(--peach);}
+.h-icon{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-size:21px;font-weight:900;color:#fff;}
+.h-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;}
+.h-title strong{font-size:15.2px;color:var(--ink);}
+.h-badge{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#f1f5f9;color:#475569;}
+.h-badge.free{background:#dcfce7;color:#15803d;}
+.h-desc{font-size:13.3px;color:var(--muted);margin-bottom:5px;}
+.h-meta{font-size:12px;color:#64748b;display:flex;gap:12px;flex-wrap:wrap;}
+.up-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;height:56px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:900;color:var(--ink);transition:.14s;}
+.up-btn span{font-size:12px;color:var(--coral);}
+.up-btn.voted{border-color:var(--coral);background:var(--peach);color:var(--coral-dk);}
+
+/* Sticky Right Community Sidebar */
+.ph-side{position:sticky;top:70px;display:grid;gap:16px;}
+.side-card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;}
+.side-card h3{font-size:14.5px;font-weight:900;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+.mini-rank{list-style:none;display:grid;gap:8px;font-size:13px;}
+.mini-rank li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:6px;}
+.mini-rank b{color:var(--coral);}
+.pick-sel{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;font-size:13px;background:#fff;}
+.pick-out{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px;font-size:12.6px;color:#334155;line-height:1.65;}
+
+.tbl-wrap{container-type:inline-size;margin:18px 0;}
+table{width:100%;border-collapse:collapse;font-size:13.4px;background:#fff;}
+th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;}
+th{background:var(--surf);color:var(--ink);}
+@container (max-width:600px){
+  table,thead,tbody,tr,td{display:block;width:100%;}
+  thead{display:none;}
+  tr{border:1px solid var(--line);margin-bottom:10px;border-radius:8px;}
+  td{display:flex;justify-content:space-between;gap:10px;border:none;border-bottom:1px solid var(--line);}
+  td::before{content:attr(data-label);font-weight:700;color:var(--coral);flex:0 0 92px;}
+}
+
+.full-wrap{max-width:1280px;margin:0 auto;padding:26px 20px 64px;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.maker-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--coral);border-radius:12px;padding:18px;}
+.maker-card h3{font-size:1.06rem;margin-bottom:7px;}
+.maker-card p{font-size:13.6px;color:var(--muted);margin-bottom:8px;}
+a.ph-a{color:var(--coral);font-weight:700;text-decoration:underline;}
+
+details.qa{border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-bottom:9px;background:#fff;}
+details.qa[open]{border-color:var(--coral);}
+details.qa summary{cursor:pointer;font-weight:700;font-size:14.2px;}
+details.qa p{margin-top:7px;font-size:13.6px;color:var(--muted);}
+
+.ph-foot{border-top:1px solid var(--line);background:var(--surf);padding:26px 20px;text-align:center;font-size:12.6px;color:var(--muted);}
+.ph-foot a{color:var(--coral);text-decoration:none;margin:0 7px;font-weight:700;}
+@media(max-width:980px){.ph-shell,.lh-in,.grid-3,.grid-2{grid-template-columns:1fr;}.ph-side{position:static;}}
+</style>
+</head>
+<body>
+<header class="ph-nav">
+  <div class="ph-nav-in">
+    <a class="ph-brand" href="index.html"><span class="ph-p">猎</span>猎模榜 · AI短剧工具每日投票站</a>
+    
+    <nav class="ph-links" aria-label="主导航">
+      <a href="index.html">🔥 今日榜单</a>
+      <a href="launches.html">🚀 12月新品日志</a>
+      <a href="stacks.html" class="active">🧱 6套省钱组合栈</a>
+      <a href="community.html">💬 创作者热议</a>
+    </nav>
+  </div>
+</header>
+
+<main class="full-wrap">
+  <h1 style="font-size:1.8rem;font-weight:900;margin-bottom:16px;">🧱 6 套创作者实测高毛利 AI 短剧工具栈（附真实月预算）</h1>
+  <div class="grid-3">
+    <article class="maker-card"><h3>栈 01 · 极简 Solo 零显卡栈</h3><p><strong>月耗：¥1,500</strong>｜即梦 3.0 + 可灵基础包 + CosyVoice + 剪映。适合每周稳定产出 5 集悬疑或漫剧验证流量。</p></article>
+    <article class="maker-card"><h3>栈 02 · 3 人日更混搭黄金栈</h3><p><strong>月耗：¥6,800</strong>｜1 台 24G 显卡跑 FLUX/Wan2.1 + 30% 可灵特写 + 飞书看板。月产 60–80 集，毛利最高。</p></article>
+    <article class="maker-card"><h3>栈 03 · 国风古装美学专用栈</h3><p><strong>月耗：¥4,200</strong>｜即梦宋明底图 + Midjourney 场景母库 + 民乐纯器乐 BGM + 达芬奇青绿 LUT。</p></article>
+    <article class="maker-card"><h3>栈 04 · 北美/拉美出海多语栈</h3><p><strong>月耗：$1,100</strong>｜FLUX欧美脸 + Veo/可灵 + ElevenLabs多语克隆 + M&amp;E轨 + Cloudflare Pages 极速落地页。</p></article>
+    <article class="maker-card"><h3>栈 05 · 高燃科幻特效控轨栈</h3><p><strong>月耗：¥7,500</strong>｜Blender 免费深度轨 + Wan2.1 VACE + AE 粒子交互光 + RIFE 60fps + 4K 超分。</p></article>
+    <article class="maker-card"><h3>栈 06 · 程序员极客 MCP 自动栈</h3><p><strong>月耗：¥2,400</strong>｜Claude JSON 分镜 + n8n + ComfyUI Headless API + FFmpeg 自动响度母带，夜间无人值守出片。</p></article>
+  </div>
+</main>
+<footer class="ph-foot">
+  <p style="font-weight:800;color:var(--ink);margin-bottom:6px;">猎模榜 AI-HUNT · 每日实测 AI 短剧与视频工具投票社区</p>
+  <div style="margin:8px 0;"><a href="index.html">今日榜单</a>·<a href="launches.html">新品日志</a>·<a href="stacks.html">省钱组合栈</a>·<a href="community.html">创作者热议</a>·<a href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科（官方入口核验）</a></div>
+  <p>© 2026 猎模榜 · 更新于 2026-12-21</p>
+</footer>
+
+</body>
+</html>

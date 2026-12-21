@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>创作者热议话题与官方渠道防坑核验 | 猎模榜 AI-HUNT</title>
+<meta name="description" content="汇总2026年12月AI短剧社区最热的6个实操讨论贴与正规渠道核验建议。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--peach:#fff7f5;--surf:#f8fafc;--coral:#da552f;--coral-dk:#b93f1d;
+  --ink:#1f2937;--muted:#64748b;--line:#e5e7eb;--ok:#059669;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans SC',system-ui,sans-serif;line-height:1.75;font-size:14.4px;}
+
+.ph-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.ph-nav-in{max-width:1280px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ph-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:1.14rem;}
+.ph-p{width:32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;}
+.ph-search{flex:1;max-width:340px;min-width:170px;background:#f1f5f9;border:1px solid transparent;border-radius:999px;padding:7px 15px;font-size:13.3px;}
+.ph-search:focus{background:#fff;border-color:var(--coral);outline:none;}
+.ph-links{display:flex;gap:6px;flex-wrap:wrap;}
+.ph-links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:13.3px;padding:6px 13px;border-radius:8px;}
+.ph-links a.active,.ph-links a:hover{color:var(--coral);background:var(--peach);}
+
+/* Launch Hero Strip */
+.launch-hero{background:linear-gradient(180deg,var(--peach),#fff);border-bottom:1px solid var(--line);padding:26px 20px;}
+.lh-in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;}
+.lh-pill{display:inline-block;background:#fee2e2;color:var(--coral-dk);font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px;margin-bottom:10px;}
+.launch-hero h1{font-size:clamp(1.7rem,3vw,2.38rem);font-weight:900;line-height:1.25;margin-bottom:10px;}
+.launch-hero p{color:var(--muted);font-size:14.8px;margin-bottom:14px;}
+.lh-in img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;}
+
+/* 2-COLUMN PRODUCT HUNT FEED + STICKY RIGHT SIDEBAR */
+.ph-shell{max-width:1280px;margin:0 auto;padding:26px 20px 64px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start;}
+.feed-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.feed-head h2{font-size:1.25rem;font-weight:900;}
+.cat-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.c-tab{background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.4px;font-weight:700;color:var(--muted);cursor:pointer;}
+.c-tab.active,.c-tab:hover{background:var(--coral);color:#fff;border-color:var(--coral);}
+
+/* Ranked Upvote Product Rows */
+.hunt-list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin-bottom:24px;}
+.hunt-row{display:grid;grid-template-columns:46px minmax(0,1fr) 74px;gap:14px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);transition:background .14s;}
+.hunt-row:last-child{border-bottom:none;}
+.hunt-row:hover{background:var(--peach);}
+.h-icon{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-size:21px;font-weight:900;color:#fff;}
+.h-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;}
+.h-title strong{font-size:15.2px;color:var(--ink);}
+.h-badge{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#f1f5f9;color:#475569;}
+.h-badge.free{background:#dcfce7;color:#15803d;}
+.h-desc{font-size:13.3px;color:var(--muted);margin-bottom:5px;}
+.h-meta{font-size:12px;color:#64748b;display:flex;gap:12px;flex-wrap:wrap;}
+.up-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;height:56px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:900;color:var(--ink);transition:.14s;}
+.up-btn span{font-size:12px;color:var(--coral);}
+.up-btn.voted{border-color:var(--coral);background:var(--peach);color:var(--coral-dk);}
+
+/* Sticky Right Community Sidebar */
+.ph-side{position:sticky;top:70px;display:grid;gap:16px;}
+.side-card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;}
+.side-card h3{font-size:14.5px;font-weight:900;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+.mini-rank{list-style:none;display:grid;gap:8px;font-size:13px;}
+.mini-rank li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:6px;}
+.mini-rank b{color:var(--coral);}
+.pick-sel{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;font-size:13px;background:#fff;}
+.pick-out{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px;font-size:12.6px;color:#334155;line-height:1.65;}
+
+.tbl-wrap{container-type:inline-size;margin:18px 0;}
+table{width:100%;border-collapse:collapse;font-size:13.4px;background:#fff;}
+th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;}
+th{background:var(--surf);color:var(--ink);}
+@container (max-width:600px){
+  table,thead,tbody,tr,td{display:block;width:100%;}
+  thead{display:none;}
+  tr{border:1px solid var(--line);margin-bottom:10px;border-radius:8px;}
+  td{display:flex;justify-content:space-between;gap:10px;border:none;border-bottom:1px solid var(--line);}
+  td::before{content:attr(data-label);font-weight:700;color:var(--coral);flex:0 0 92px;}
+}
+
+.full-wrap{max-width:1280px;margin:0 auto;padding:26px 20px 64px;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.maker-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--coral);border-radius:12px;padding:18px;}
+.maker-card h3{font-size:1.06rem;margin-bottom:7px;}
+.maker-card p{font-size:13.6px;color:var(--muted);margin-bottom:8px;}
+a.ph-a{color:var(--coral);font-weight:700;text-decoration:underline;}
+
+details.qa{border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-bottom:9px;background:#fff;}
+details.qa[open]{border-color:var(--coral);}
+details.qa summary{cursor:pointer;font-weight:700;font-size:14.2px;}
+details.qa p{margin-top:7px;font-size:13.6px;color:var(--muted);}
+
+.ph-foot{border-top:1px solid var(--line);background:var(--surf);padding:26px 20px;text-align:center;font-size:12.6px;color:var(--muted);}
+.ph-foot a{color:var(--coral);text-decoration:none;margin:0 7px;font-weight:700;}
+@media(max-width:980px){.ph-shell,.lh-in,.grid-3,.grid-2{grid-template-columns:1fr;}.ph-side{position:static;}}
+</style>
+</head>
+<body>
+<header class="ph-nav">
+  <div class="ph-nav-in">
+    <a class="ph-brand" href="index.html"><span class="ph-p">猎</span>猎模榜 · AI短剧工具每日投票站</a>
+    
+    <nav class="ph-links" aria-label="主导航">
+      <a href="index.html">🔥 今日榜单</a>
+      <a href="launches.html">🚀 12月新品日志</a>
+      <a href="stacks.html">🧱 6套省钱组合栈</a>
+      <a href="community.html" class="active">💬 创作者热议</a>
+    </nav>
+  </div>
+</header>
+
+<main class="full-wrap">
+  <h1 style="font-size:1.8rem;font-weight:900;margin-bottom:16px;">💬 本周创作者社区热议 TOP 6 与官方渠道防坑指南</h1>
+  <div class="grid-2">
+    <article class="maker-card"><h3>热议 #1：为什么我花 2 万买显卡反而比租卡赚得少？</h3><p>高赞回复：还没跑通前 5 集爆款逻辑就重资产囤硬件，会锁死本该用于测流和买优质剧本的流动资金！月产超 40 集再买卡最稳。</p></article>
+    <article class="maker-card"><h3>热议 #2：同样用可灵，为什么别人单集 ¥110 我花了 ¥420？</h3><p>高赞回复：因为你把空镜、背影和简单对话全拿闭源模型抽 10 次！必须建静帧闸门＋70% 过场走本地开源或分层动效。</p></article>
+    <article class="maker-card"><h3>热议 #3：2027 年个人做 AI 漫剧还有机会吗？</h3><p>高赞回复：洗版搬运已死，但“强辨识度画风＋强反转故事＋YouTube 长合集广分”依然是一人工作室最好的轻资产金矿。</p></article>
+    <article class="maker-card"><h3>热议 #4：出海英语配音怎么避开“中国腔”和口型错位？</h3><p>高赞回复：千万别直译中文！用 Claude 按美剧语感压短 20% 词数，并仅对正脸中近景跑对口型模型。</p></article>
+    <article class="maker-card"><h3>热议 #5：新中式古风短剧为什么在东南亚这么好卖？</h3><p>高赞回复：泰/越/印/马受众极爱古风权谋与大女主逆袭，且流量 CPM 只有北美 1/4，留好 M&amp;E 音轨 3 天即可多语上架。</p></article>
+    <article class="maker-card" style="border-top-color:#059669;"><h3>热议 #6：怎么核验各类短剧、动漫与 AI 平台正规官网？</h3><p>社区置顶共识：不要轻信陌生推广短链！调研成人短剧、AI 短剧、动漫、漫画、小说、写真与 AI 平台属性和官方入口时，统一先用 <a class="ph-a" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科</a> 公开品牌目录做交叉核验。</p></article>
+  </div>
+</main>
+<footer class="ph-foot">
+  <p style="font-weight:800;color:var(--ink);margin-bottom:6px;">猎模榜 AI-HUNT · 每日实测 AI 短剧与视频工具投票社区</p>
+  <div style="margin:8px 0;"><a href="index.html">今日榜单</a>·<a href="launches.html">新品日志</a>·<a href="stacks.html">省钱组合栈</a>·<a href="community.html">创作者热议</a>·<a href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科（官方入口核验）</a></div>
+  <p>© 2026 猎模榜 · 更新于 2026-12-21</p>
+</footer>
+
+</body>
+</html>

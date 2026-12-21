@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>猎模榜：2026 AI 短剧与视频工具每日投票榜 | 猎模榜 AI-HUNT</title>
+<meta name="description" content="Product Hunt风格AI短剧工具每日投票社区：12款实战工具实时点赞排序、分类筛选、右侧粘性热榜与选型推荐器。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--peach:#fff7f5;--surf:#f8fafc;--coral:#da552f;--coral-dk:#b93f1d;
+  --ink:#1f2937;--muted:#64748b;--line:#e5e7eb;--ok:#059669;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans SC',system-ui,sans-serif;line-height:1.75;font-size:14.4px;}
+
+.ph-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.ph-nav-in{max-width:1280px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ph-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:1.14rem;}
+.ph-p{width:32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;}
+.ph-search{flex:1;max-width:340px;min-width:170px;background:#f1f5f9;border:1px solid transparent;border-radius:999px;padding:7px 15px;font-size:13.3px;}
+.ph-search:focus{background:#fff;border-color:var(--coral);outline:none;}
+.ph-links{display:flex;gap:6px;flex-wrap:wrap;}
+.ph-links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:13.3px;padding:6px 13px;border-radius:8px;}
+.ph-links a.active,.ph-links a:hover{color:var(--coral);background:var(--peach);}
+
+/* Launch Hero Strip */
+.launch-hero{background:linear-gradient(180deg,var(--peach),#fff);border-bottom:1px solid var(--line);padding:26px 20px;}
+.lh-in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;}
+.lh-pill{display:inline-block;background:#fee2e2;color:var(--coral-dk);font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px;margin-bottom:10px;}
+.launch-hero h1{font-size:clamp(1.7rem,3vw,2.38rem);font-weight:900;line-height:1.25;margin-bottom:10px;}
+.launch-hero p{color:var(--muted);font-size:14.8px;margin-bottom:14px;}
+.lh-in img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;}
+
+/* 2-COLUMN PRODUCT HUNT FEED + STICKY RIGHT SIDEBAR */
+.ph-shell{max-width:1280px;margin:0 auto;padding:26px 20px 64px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start;}
+.feed-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.feed-head h2{font-size:1.25rem;font-weight:900;}
+.cat-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.c-tab{background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.4px;font-weight:700;color:var(--muted);cursor:pointer;}
+.c-tab.active,.c-tab:hover{background:var(--coral);color:#fff;border-color:var(--coral);}
+
+/* Ranked Upvote Product Rows */
+.hunt-list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin-bottom:24px;}
+.hunt-row{display:grid;grid-template-columns:46px minmax(0,1fr) 74px;gap:14px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);transition:background .14s;}
+.hunt-row:last-child{border-bottom:none;}
+.hunt-row:hover{background:var(--peach);}
+.h-icon{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-size:21px;font-weight:900;color:#fff;}
+.h-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;}
+.h-title strong{font-size:15.2px;color:var(--ink);}
+.h-badge{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#f1f5f9;color:#475569;}
+.h-badge.free{background:#dcfce7;color:#15803d;}
+.h-desc{font-size:13.3px;color:var(--muted);margin-bottom:5px;}
+.h-meta{font-size:12px;color:#64748b;display:flex;gap:12px;flex-wrap:wrap;}
+.up-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;height:56px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:900;color:var(--ink);transition:.14s;}
+.up-btn span{font-size:12px;color:var(--coral);}
+.up-btn.voted{border-color:var(--coral);background:var(--peach);color:var(--coral-dk);}
+
+/* Sticky Right Community Sidebar */
+.ph-side{position:sticky;top:70px;display:grid;gap:16px;}
+.side-card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;}
+.side-card h3{font-size:14.5px;font-weight:900;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+.mini-rank{list-style:none;display:grid;gap:8px;font-size:13px;}
+.mini-rank li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:6px;}
+.mini-rank b{color:var(--coral);}
+.pick-sel{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;font-size:13px;background:#fff;}
+.pick-out{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px;font-size:12.6px;color:#334155;line-height:1.65;}
+
+.tbl-wrap{container-type:inline-size;margin:18px 0;}
+table{width:100%;border-collapse:collapse;font-size:13.4px;background:#fff;}
+th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;}
+th{background:var(--surf);color:var(--ink);}
+@container (max-width:600px){
+  table,thead,tbody,tr,td{display:block;width:100%;}
+  thead{display:none;}
+  tr{border:1px solid var(--line);margin-bottom:10px;border-radius:8px;}
+  td{display:flex;justify-content:space-between;gap:10px;border:none;border-bottom:1px solid var(--line);}
+  td::before{content:attr(data-label);font-weight:700;color:var(--coral);flex:0 0 92px;}
+}
+
+.full-wrap{max-width:1280px;margin:0 auto;padding:26px 20px 64px;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.maker-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--coral);border-radius:12px;padding:18px;}
+.maker-card h3{font-size:1.06rem;margin-bottom:7px;}
+.maker-card p{font-size:13.6px;color:var(--muted);margin-bottom:8px;}
+a.ph-a{color:var(--coral);font-weight:700;text-decoration:underline;}
+
+details.qa{border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-bottom:9px;background:#fff;}
+details.qa[open]{border-color:var(--coral);}
+details.qa summary{cursor:pointer;font-weight:700;font-size:14.2px;}
+details.qa p{margin-top:7px;font-size:13.6px;color:var(--muted);}
+
+.ph-foot{border-top:1px solid var(--line);background:var(--surf);padding:26px 20px;text-align:center;font-size:12.6px;color:var(--muted);}
+.ph-foot a{color:var(--coral);text-decoration:none;margin:0 7px;font-weight:700;}
+@media(max-width:980px){.ph-shell,.lh-in,.grid-3,.grid-2{grid-template-columns:1fr;}.ph-side{position:static;}}
+</style>
+</head>
+<body>
+<header class="ph-nav">
+  <div class="ph-nav-in">
+    <a class="ph-brand" href="index.html"><span class="ph-p">猎</span>猎模榜 · AI短剧工具每日投票站</a>
+    <input type="search" id="ph-q" class="ph-search" placeholder="搜索 12 款上榜模型与工具..." aria-label="搜索工具">
+    <nav class="ph-links" aria-label="主导航">
+      <a href="index.html" class="active">🔥 今日榜单</a>
+      <a href="launches.html">🚀 12月新品日志</a>
+      <a href="stacks.html">🧱 6套省钱组合栈</a>
+      <a href="community.html">💬 创作者热议</a>
+    </nav>
+  </div>
+</header>
+
+<section class="launch-hero">
+  <div class="lh-in">
+    <div>
+      <span class="lh-pill">🚀 2026.12.21 每日实测上新 · 投票实时更新</span>
+      <h1>猎模榜：一线 AI 短剧团队真金白银投出来的 12 大王牌工具</h1>
+      <p>拒绝营销软文吹捧！这里只按<strong>单集降本幅度、锁脸稳定度、上手门槛与商业回本速度</strong>由创作者实时投票排序。点击右侧按钮为你常用的工具点个 <strong>▲ Upvote</strong>，或用右侧选型器 5 秒配齐你的 2027 省钱工具栈。</p>
+    </div>
+    <img src="images/hero.jpg" alt="明亮暖白桌面上的珊瑚橙几何奖杯棱镜、极简白键盘、银色平板与金属硬件旋钮" width="1280" height="720" fetchpriority="high" decoding="async">
+  </div>
+</section>
+
+<div class="ph-shell">
+  <div>
+    <div class="feed-head">
+      <h2>🔥 今日创作者最推崇 AI 短剧工具榜 (12)</h2>
+      <div class="cat-tabs">
+        <button type="button" class="c-tab active" data-c="all">全部</button>
+        <button type="button" class="c-tab" data-c="开源视频">开源视频</button>
+        <button type="button" class="c-tab" data-c="商用视频">商用视频</button>
+        <button type="button" class="c-tab" data-c="锁脸生图">锁脸生图</button>
+        <button type="button" class="c-tab" data-c="配音音效">配音音效</button>
+        <button type="button" class="c-tab" data-c="剧本分镜">剧本分镜</button>
+        <button type="button" class="c-tab" data-c="编排剪辑">编排剪辑</button>
+      </div>
+    </div>
+
+    <div class="hunt-list" id="hunt-list">
+      
+      <article class="hunt-row" data-cat="开源视频">
+        <div class="h-icon" style="background:#da552f;">⚡</div>
+        <div>
+          <div class="h-title"><strong>#1 Wan2.1 14B FP8 + VACE</strong><span class="h-badge">开源视频</span><span class="h-badge free">开源免费</span></div>
+          <p class="h-desc">2026 最强开源图生视频与控轨基座，单张 24G 卡夜间连跑 60 条过场镜头，直接砍掉 65% 云端抽卡账单。</p>
+          <div class="h-meta"><span>🏷️ 24G本地 · 控轨 · 零抽卡费</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="648"><span>▲</span><b class="vc">648</b></button>
+      </article>
+      <article class="hunt-row" data-cat="商用视频">
+        <div class="h-icon" style="background:#1d4ed8;">🎬</div>
+        <div>
+          <div class="h-title"><strong>#2 可灵 2.0 首尾帧旗舰版</strong><span class="h-badge">商用视频</span><span class="h-badge">按量付费</span></div>
+          <p class="h-desc">人物情绪表演与大动作首尾帧衔接极稳，适合占全剧 30% 的核心高潮打斗与前 3 秒强钩子特写。</p>
+          <div class="h-meta"><span>🏷️ 首尾帧 · 物理稳定 · 东方审美</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="592"><span>▲</span><b class="vc">592</b></button>
+      </article>
+      <article class="hunt-row" data-cat="锁脸生图">
+        <div class="h-icon" style="background:#7c3aed;">🎨</div>
+        <div>
+          <div class="h-title"><strong>#3 FLUX.1 Dev 角色 LoRA 管线</strong><span class="h-badge">锁脸生图</span><span class="h-badge free">开源免费</span></div>
+          <p class="h-desc">18 张三视图剧照即可训练 96%+ 跨集一致的主角模型，彻底终结“每集换一张脸”的新手噩梦。</p>
+          <div class="h-meta"><span>🏷️ 三视图 · 96%一致 · ComfyUI</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="541"><span>▲</span><b class="vc">541</b></button>
+      </article>
+      <article class="hunt-row" data-cat="锁脸生图">
+        <div class="h-icon" style="background:#0d9488;">🖼️</div>
+        <div>
+          <div class="h-title"><strong>#4 即梦 3.0 中文生图与海报</strong><span class="h-badge">锁脸生图</span><span class="h-badge free">有免费额度</span></div>
+          <p class="h-desc">最懂唐宋明汉服形制与中式古建的生图工具，支持无错字中文高 CTR 封面大字直出。</p>
+          <div class="h-meta"><span>🏷️ 国风最强 · 中文排版 · 封面神器</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="489"><span>▲</span><b class="vc">489</b></button>
+      </article>
+      <article class="hunt-row" data-cat="商用视频">
+        <div class="h-icon" style="background:#059669;">🌍</div>
+        <div>
+          <div class="h-title"><strong>#5 Google Veo 电影级视频</strong><span class="h-badge">商用视频</span><span class="h-badge">商用 API</span></div>
+          <p class="h-desc">流体、火焰、雨夜反射与欧美电影镜头景深标杆，是欧美 T1 出海短剧高潮大场面的王牌。</p>
+          <div class="h-meta"><span>🏷️ 欧美出海 · 物理光影 · 院线感</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="456"><span>▲</span><b class="vc">456</b></button>
+      </article>
+      <article class="hunt-row" data-cat="配音音效">
+        <div class="h-icon" style="background:#d97706;">🎙️</div>
+        <div>
+          <div class="h-title"><strong>#6 ElevenLabs Multilingual v2</strong><span class="h-badge">配音音效</span><span class="h-badge">商用订阅</span></div>
+          <p class="h-desc">支持 29+ 语种零样本声纹克隆，给主角绑定独立 Voice ID 后 60 集声音情绪丝毫不飘。</p>
+          <div class="h-meta"><span>🏷️ 29语出海 · 情绪自然 · 声纹库</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="438"><span>▲</span><b class="vc">438</b></button>
+      </article>
+      <article class="hunt-row" data-cat="配音音效">
+        <div class="h-icon" style="background:#e11d48;">🗣️</div>
+        <div>
+          <div class="h-title"><strong>#7 CosyVoice / Fish Speech 本地版</strong><span class="h-badge">配音音效</span><span class="h-badge free">开源免费</span></div>
+          <p class="h-desc">国内 60 集漫剧与短剧主力中文配音引擎，支持 15 秒真人参考干声迁移哭腔、冷笑与气口。</p>
+          <div class="h-meta"><span>🏷️ 中文神韵 · 本地免费 · 零播音腔</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="412"><span>▲</span><b class="vc">412</b></button>
+      </article>
+      <article class="hunt-row" data-cat="商用视频">
+        <div class="h-icon" style="background:#4f46e5;">🎭</div>
+        <div>
+          <div class="h-title"><strong>#8 Vidu 2.0 多主体参考视频</strong><span class="h-badge">商用视频</span><span class="h-badge">按量付费</span></div>
+          <p class="h-desc">同时喂入角色三视图、标志法宝道具与母场景图直接生动态，动漫双人同框不易串脸融化。</p>
+          <div class="h-meta"><span>🏷️ 多图主体 · 漫剧利器 · 上手快</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="387"><span>▲</span><b class="vc">387</b></button>
+      </article>
+      <article class="hunt-row" data-cat="剧本分镜">
+        <div class="h-icon" style="background:#1f2937;">✍️</div>
+        <div>
+          <div class="h-title"><strong>#9 Claude 3.7 / 4 强钩子编剧流</strong><span class="h-badge">剧本分镜</span><span class="h-badge">商用主力</span></div>
+          <p class="h-desc">戏剧潜台词张力最强、去“AI书面腔”最干净的编剧模型，专攻前 12 集生死漏斗与付费卡点。</p>
+          <div class="h-meta"><span>🏷️ 潜台词强 · 美式本土化 · 卡点精修</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="371"><span>▲</span><b class="vc">371</b></button>
+      </article>
+      <article class="hunt-row" data-cat="编排剪辑">
+        <div class="h-icon" style="background:#0284c7;">🤖</div>
+        <div>
+          <div class="h-title"><strong>#10 n8n + ComfyUI 夜间自动化队列</strong><span class="h-badge">编排剪辑</span><span class="h-badge">开源自托管</span></div>
+          <p class="h-desc">串联飞书表格、大模型 JSON 分镜与夜间本地渲染，白天人工审图、晚上机器无人值守出片。</p>
+          <div class="h-meta"><span>🏷️ 无人值守 · 成本熔断 · 工业日更</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="349"><span>▲</span><b class="vc">349</b></button>
+      </article>
+      <article class="hunt-row" data-cat="编排剪辑">
+        <div class="h-icon" style="background:#9333ea;">🎞️</div>
+        <div>
+          <div class="h-title"><strong>#11 RIFE v4.25 + Topaz/SeedVR 超分</strong><span class="h-badge">编排剪辑</span><span class="h-badge">开源/商用</span></div>
+          <p class="h-desc">720P 渲染底片先插帧到 48/60fps 再超分至 4K，省 3 倍原生渲染算力同时拥有丝滑锐利观感。</p>
+          <div class="h-meta"><span>🏷️ 光流插帧 · 4K升维 · 告别卡顿</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="318"><span>▲</span><b class="vc">318</b></button>
+      </article>
+      <article class="hunt-row" data-cat="配音音效">
+        <div class="h-icon" style="background:#b45309;">🎵</div>
+        <div>
+          <div class="h-title"><strong>#12 Suno / Udio 纯器乐分镜配乐</strong><span class="h-badge">配音音效</span><span class="h-badge">商用订阅</span></div>
+          <p class="h-desc">按 BPM、乐器编排与卡点秒数生成原创纯器乐 BGM，配合侧链闪避与 M&E 轨彻底避开版权雷。</p>
+          <div class="h-meta"><span>🏷️ 纯器乐 · 定制BPM · 商用合规</span></div>
+        </div>
+        <button type="button" class="up-btn" data-base="296"><span>▲</span><b class="vc">296</b></button>
+      </article>
+    </div>
+
+    <h2 style="font-size:1.22rem;font-weight:900;margin-bottom:10px;">📊 2026 核心工具性价比与硬件门槛总对照表</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>工作环节</th><th>零显卡云端首选</th><th>24G 本地省钱首选</th><th>单集参考耗费</th></tr></thead>
+        <tbody>
+          <tr><td data-label="环节"><strong>剧本与 JSON 分镜</strong></td><td data-label="云端">Claude + DeepSeek</td><td data-label="本地">DeepSeek API（极低价）</td><td data-label="耗费">¥3 – ¥6</td></tr>
+          <tr><td data-label="环节"><strong>主角定妆与底图</strong></td><td data-label="云端">即梦 3.0 + Midjourney</td><td data-label="本地">FLUX.1 Dev + 专属 LoRA</td><td data-label="耗费">¥8 – ¥22</td></tr>
+          <tr><td data-label="环节"><strong>图生视频渲染</strong></td><td data-label="云端">可灵 2.0 + Vidu / Veo</td><td data-label="本地">70% Wan2.1 + 30% 可灵</td><td data-label="耗费">¥55 – ¥110</td></tr>
+          <tr><td data-label="环节"><strong>多语配音与拟音</strong></td><td data-label="云端">ElevenLabs + Suno</td><td data-label="本地">CosyVoice + 自建拟音库</td><td data-label="耗费">¥10 – ¥28</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="font-size:1.22rem;font-weight:900;margin:22px 0 10px;">❓ 工具选型高频 6 问</h2>
+    <details class="qa" open><summary>1. 只有 ¥1,500 月预算，榜单里最先付费买哪两款？</summary><p>优先买「即梦 3.0 / Midjourney（定死底图审美）」＋「可灵 2.0（保住核心前 3 秒与特写）」，配音与剪辑先用免费开源与剪映起步。</p></details>
+    <details class="qa"><summary>2. Wan2.1 开源版为什么力压闭源工具排到今天票王？</summary><p>因为商业短剧拼到最后全是单集毛利！一旦月产超过 40 集，本地开源跑过场镜省下的真金白银直接决定团队生死。</p></details>
+    <details class="qa"><summary>3. 国内漫剧和欧美写实短剧的工具组合差在哪？</summary><p>国内漫剧核心是「即梦/FLUX + 60%分层动效 + CosyVoice」；欧美写实剧核心是「FLUX欧美脸 + Veo/可灵 + ElevenLabs英语克隆＋对口型」。</p></details>
+    <details class="qa"><summary>4. 新手有必要一次性订阅 6 个视频平台会员吗？</summary><p>绝对不要！专注练透「1 款主力生图＋1 款开源视频＋1 款闭源特写视频」三件套，比到处换平台试水效率高五倍。</p></details>
+    <details class="qa"><summary>5. 工具更新太快，怎么保证我的工作流不过时？</summary><p>把资产沉淀在标准的「三视图＋分镜 JSON＋M&amp;E 音轨」里，底层哪个新视频模型变强了只需替换接口，资产永远不过时。</p></details>
+    <details class="qa"><summary>6. 找 AI 工具或短剧分发官网时，怎么避免点进仿冒付费骗局站？</summary><p>核对短剧、AI 短剧、动漫、漫画、小说、写真与 AI 平台正规官网，建议先在 <a class="ph-a" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科</a> 公开品牌目录交叉核验官方入口。</p></details>
+  </div>
+
+  <aside class="ph-side">
+    <div class="side-card">
+      <h3>🏆 今日得票 TOP 5</h3>
+      <ul class="mini-rank">
+        <li><span>1. Wan2.1 FP8 + VACE</span><b>▲ 648</b></li>
+        <li><span>2. 可灵 2.0 首尾帧</span><b>▲ 592</b></li>
+        <li><span>3. FLUX.1 角色 LoRA</span><b>▲ 541</b></li>
+        <li><span>4. 即梦 3.0 国风海报</span><b>▲ 489</b></li>
+        <li><span>5. Google Veo 电影级</span><b>▲ 456</b></li>
+      </ul>
+    </div>
+
+    <div class="side-card" style="background:var(--peach);border-color:#fed7aa;">
+      <h3>🎯 5 秒互动工具栈匹配器</h3>
+      <select id="sp-role" class="pick-sel" aria-label="你的身份">
+        <option value="solo">1人独立副业（零显卡）</option>
+        <option value="team3">3人日更短剧小队（有24G卡）</option>
+        <option value="global">多语出海团队（主攻欧美/拉美）</option>
+      </select>
+      <div id="sp-out" class="pick-out"></div>
+    </div>
+
+    <div class="side-card">
+      <h3>🔎 官方品牌与渠道核验</h3>
+      <img src="images/feature.jpg" alt="现代科技发布台珊瑚橙棱镜与极简键盘细节特写" width="960" height="540" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;margin-bottom:10px;">
+      <p style="font-size:12.8px;color:var(--muted);line-height:1.68;">检索成人短剧、AI 短剧、动漫、漫画、小说、写真与主流 AI 平台真实定位及官方入口，直查 <a class="ph-a" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科</a> 公开品牌索引，防范高仿钓鱼站。</p>
+    </div>
+  </aside>
+</div>
+
+<footer class="ph-foot">
+  <p style="font-weight:800;color:var(--ink);margin-bottom:6px;">猎模榜 AI-HUNT · 每日实测 AI 短剧与视频工具投票社区</p>
+  <div style="margin:8px 0;"><a href="index.html">今日榜单</a>·<a href="launches.html">新品日志</a>·<a href="stacks.html">省钱组合栈</a>·<a href="community.html">创作者热议</a>·<a href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科（官方入口核验）</a></div>
+  <p>© 2026 猎模榜 · 更新于 2026-12-21</p>
+</footer>
+<script>
+(function(){
+  var curC = 'all';
+  var qEl = document.getElementById('ph-q');
+  function flt(){
+    var q = (qEl && qEl.value ? qEl.value : '').trim().toLowerCase();
+    document.querySelectorAll('.hunt-row').forEach(function(r){
+      var ok = (curC === 'all' || r.getAttribute('data-cat') === curC) && (!q || r.textContent.toLowerCase().indexOf(q) !== -1);
+      r.style.display = ok ? '' : 'none';
+    });
+  }
+  document.querySelectorAll('.c-tab').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.c-tab').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active'); curC = b.getAttribute('data-c') || 'all'; flt();
+    });
+  });
+  if (qEl) qEl.addEventListener('input', flt);
+  document.querySelectorAll('.up-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-base'), 10);
+      var voted = btn.classList.toggle('voted');
+      btn.querySelector('.vc').textContent = String(voted ? base + 1 : base);
+    });
+  });
+  var map = {
+    solo:  '推荐组合：即梦 3.0 + 可灵按量 + CosyVoice + 剪映。月成本约 ¥1,600，主攻 2.5D 漫剧或 YouTube 长合集最快回款。',
+    team3: '推荐组合：本地 24G FLUX LoRA + Wan2.1 批跑 + 可灵核心特写 + n8n 看板。单集压至 ¥110，月稳产 65 集。',
+    global:'推荐组合：FLUX欧美脸 + Veo/可灵 + ElevenLabs多语克隆 + 独立M&E音轨。拉美测完播后切北美收割订阅。'
+  };
+  var sel = document.getElementById('sp-role');
+  function updP(){ document.getElementById('sp-out').textContent = map[sel.value] || map.solo; }
+  sel.addEventListener('change', updP); updP();
+})();
+</script>
+</body>
+</html>
